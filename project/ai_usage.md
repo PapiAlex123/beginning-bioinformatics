@@ -45,4 +45,6 @@ I used these tools to support my understanding of bioinformatics concepts, Pytho
 
 I am responsible for the final code, experimental decisions, results, figures, interpretations, and project documentation.
 
+For the local repeated-subsampling workflow, AI assistance included coding and troubleshooting the runner and aggregation scripts, reviewing code and tests, and improving documentation. The researcher selected the planned samples, executed the analyses, and checked the outputs and scientific interpretations. AI tools did not independently execute or verify the differential-expression experiments.
+
 The example prompts above represent the types of assistance I requested and are not necessarily verbatim records of every interaction.

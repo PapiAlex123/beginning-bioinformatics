@@ -216,3 +216,33 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# NASA RR-1 local inputs and run-generated outputs
+project/data/
+project/bio_pro_datas/
+project/OSD-104_metadata_OSD-104-ISA/
+project/OSD-104_metadata_OSD-104-ISA.zip
+project/GLDS-104_rna_seq_*.csv
+project/.venv/
+project/3v3/
+project/4v4/
+project/5v5/
+project/pilot/
+project/experiment_progress.csv
+project/batch_progress*.csv
+project/experiment_runner.log
+project/.experiment_runner.lock
+project/spaceflight_de_results_backup.zip
+project/Spaceflight_DE_Project/
+project/*backup*.zip
+project/*_full_results.csv
+project/*_shared_universe.csv
+project/*_significant_genes.csv
+project/shared_significant_genes.csv
+project/full_data_agreement_summary.json
+project/results/*_full_results.csv
+project/results/*_shared_universe.csv
+project/results/*_significant_genes.csv
+project/results/shared_significant_genes.csv
+project/results/*backup*.zip
+project/results/aggregation_generated/

@@ -1,1 +1,1 @@
-Alex Thomas + 1002358150 + BIOL-5340-001
+Alex Thomas + BIOL-5340-001

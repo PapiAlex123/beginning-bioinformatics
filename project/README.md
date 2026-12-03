@@ -89,12 +89,12 @@ For the comparison, genes had to have valid raw p-values from both methods. Benj
 
 At the December 1, 2026 aggregation snapshot:
 
-- 3v3: 100/100 completed
-- 4v4: 100/100 completed
-- 5v5: 53/100 completed
-- **Total: 253/300 completed**
+- 3v3: 100/100 completed and validated
+- 4v4: 100/100 completed and validated
+- 5v5: 53 of 100 planned runs had validated summaries available
+- **Total: 253/300 validated runs**
 
-The 5v5 results are preliminary because the remaining planned runs were not complete at the time of aggregation.
+The 5v5 results are preliminary: 47 summaries were unavailable. Replicate 54 was marked as running in the local progress record, which is not included in this repository. Aggregation used existing agreement-summary files only; it did not rerun differential-expression analyses.
 
 ### Method agreement
 
@@ -130,7 +130,7 @@ A separate 6v6 comparison produced the following results:
 - Spearman correlation: 0.9886
 - Direction agreement: 100%
 
-This comparison is contextual rather than a ground-truth benchmark. The script used to generate these full-data outputs was not located during the project audit.
+This comparison is contextual rather than a ground-truth benchmark. No separate standalone script for generating the full-data comparison was located. The preserved Colab notebook contains the code and outputs for that comparison.
 
 ## Limitations
 
@@ -148,25 +148,35 @@ This comparison is contextual rather than a ground-truth benchmark. The script u
 
 The repeated experiment workflow was moved from Google Colab to local VS Code to support persistent outputs, checkpoints, resumption of incomplete runs, and aggregation.
 
-The inspected local environment included:
+The inspected local environment included the following versions:
 
 | Software | Version |
 |---|---|
 | Python | 3.12.10 |
 | PyDESeq2 | 0.7.0 |
 | InMoose | 0.9.1 |
+| NumPy | 2.5.5 |
+| pandas | 3.1.2 |
+| SciPy | 1.18.1 |
+| statsmodels | 0.15.0 |
+| Matplotlib | 3.11.2 |
+| seaborn | 0.13.2 |
 | R | 4.6.2 |
 | edgeR | 5.0.0 |
+| limma | 4.0.0 |
+| statmod | 1.5.2 |
 
-The local experiment workflow uses a fixed subsampling plan, progress tracking, per-replicate outputs, logs, and aggregation.
+These versions were read from the local Python virtual environment and configured R installation on December 2, 2026. See [`environment/environment_versions.txt`](environment/environment_versions.txt). This is an environment record, not a dependency lockfile.
+
+**Runtime readiness note:** Package version metadata is present, but Windows Application Control blocked native extension loading during validation: the local virtual environment's pandas `hashtable` DLL, InMoose `edgepy_cpp`, and R's `limma.dll`. The copied runner's dry-run consequently failed its R package preflight. No differential-expression analysis was launched. Resolve these execution-policy blocks and rerun the dry-run before using `--run`.
+
+The local experiment workflow uses a fixed subsampling plan, progress tracking, resumable per-replicate outputs, logs, and aggregation. Raw data and run-level output folders are not included in this repository.
 
 The original Colab notebook represents an earlier analysis snapshot and does not use exactly the same InMoose normalization and dispersion workflow as the local runner. Its outputs should not be treated as interchangeable with the local experiment results.
 
 ## Repository Contents
 
-The repository includes the original analysis notebook and AI-use documentation. The local experiment runner, fixed plan, aggregation scripts, and validated result files should be added as the project documentation and reproducibility materials are finalized.
-
-Recommended organization:
+The repository contains the original Colab analysis notebook and, in this organized project snapshot, the local runner, aggregation script, tests, fixed plan, selected aggregate summaries, figures, documentation, and environment version record:
 
 ```text
 project/
@@ -175,23 +185,41 @@ project/
 ├── NASA_RR1_Sample_Size_Benchmark.ipynb
 ├── scripts/
 │   ├── run_subsampling_experiments.py
-│   └── aggregate_results.py
+│   └── aggregate_experiment_results.py
+├── tests/
+│   └── test_run_subsampling_experiments.py
 ├── docs/
 │   └── README_experiment_runner.md
 ├── results/
 │   ├── subsampling_plan.csv
-│   ├── summary_results.csv
+│   ├── experiment_results_all_replicates.csv
+│   ├── experiment_summary_by_sample_size.csv
+│   ├── experiment_presentation_summary.csv
 │   └── figures/
-└── requirements.txt
+└── environment/
+    └── environment_versions.txt
 ```
 
-This is the intended organization; individual files should only be listed as available after they have been added.
+The local VS Code experiment workflow is implemented in the scripts; no separate VS Code notebook was found. Raw NASA inputs, the virtual environment, temporary/log files, full replicate folders, and the large backup archive are intentionally excluded.
 
 ## How to Use
 
-The original exploratory notebook can be opened in Google Colab.
+The original exploratory notebook can be opened in Google Colab and is preserved unchanged in the repository.
 
-The repeated subsampling workflow was developed and executed locally in VS Code. Reproducing the final benchmark requires the corresponding local runner, fixed sample-selection plan, input count matrix, metadata, compatible Python and R environments, and aggregation scripts.
+The repeated subsampling workflow was developed and executed locally in VS Code. The runner is dry-run-first. From the repository root, validate the original local analysis workspace without running differential expression:
+
+```powershell
+python .\project\scripts\run_subsampling_experiments.py `
+  --dry-run `
+  --project-root D:\Bioinfo `
+  --counts D:\Bioinfo\bio_pro_datas\GLDS-104_rna_seq_STAR_Unnormalized_Counts_GLbulkRNAseq.csv `
+  --metadata D:\Bioinfo\GLDS-104_rna_seq_SampleTable_GLbulkRNAseq.csv `
+  --plan D:\Bioinfo\subsampling_plan.csv
+```
+
+The fixed plan is also included at `project/results/subsampling_plan.csv`. Reproducing the benchmark requires the source count matrix and metadata, compatible Python and R environments, the runner, the plan, and the aggregation script. Raw inputs remain local and must be obtained from NASA OSDR.
+
+The aggregation script can validate or summarize existing per-replicate output folders from an external data root. It does not rerun either differential-expression method. See [`docs/README_experiment_runner.md`](docs/README_experiment_runner.md) for command details.
 
 NASA OSDR provides the publicly available source dataset.
 
